@@ -1,0 +1,14 @@
+node_modules/
+dist/
+__pycache__/
+*.log
+*.json
+*.csv
+*.doc
+*.docx
+*.xlsx
+*.pdf
+.env*
+
+/kiem-thu/
+/supabase/

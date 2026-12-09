@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm Phiếu Pro V10.0 – Web Edition</title>
+<meta name="description" content="Phần mềm kiểm phiếu đa năng, xử lý dữ liệu cục bộ trên trình duyệt.">
+<meta name="author" content="Võ Thanh Đậm">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ AUTH OVERLAY ============ -->
+<div id="authOverlay" class="auth-overlay">
+  <div class="auth-card">
+    <div class="auth-badge">★</div>
+    <h1 class="auth-title">PHẦN MỀM KIỂM PHIẾU ĐA NĂNG</h1>
+    <p class="auth-sub">Kiểm Phiếu Pro Công cụ phục hồi dữ liệu cũ · Tác giả: Võ Thanh Đậm</p>
+    <p><a href="cloud.html">Mở phần mềm Kiểm phiếu đa năng</a></p>
+
+    <p class="hint">Web Edition: tài khoản và dữ liệu lưu trên trình duyệt này, không đồng bộ giữa các máy.</p><noscript>Hãy bật JavaScript để sử dụng ứng dụng.</noscript><p id="firstRunHint" class="hint"></p><form id="loginForm" class="auth-form">
+      <label class="field">
+        <span>Tên đăng nhập</span>
+        <input type="text" id="loginUsername" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Mật khẩu</span>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+      </label>
+      <p class="auth-error" id="loginError"></p>
+      <label id="confirmPasswordField" class="field" hidden><span>Nhập lại mật khẩu</span><input type="password" id="confirmPassword" autocomplete="new-password"></label><button type="submit" class="btn btn-primary auth-submit">Đăng nhập</button>
+    </form>
+  </div>
+</div>
+
+<div id="appRoot" class="app-root" style="display:none">
+
+<section class="election-banner">
+  <svg viewBox="0 0 1400 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" class="banner-svg">
+    <defs>
+      <linearGradient id="bannerBg" x1="0" y1="0" x2="0.3" y2="1">
+        <stop offset="0%" stop-color="#a4241f"/>
+        <stop offset="45%" stop-color="#8c1c1c"/>
+        <stop offset="100%" stop-color="#5c1010"/>
+      </linearGradient>
+      <radialGradient id="vignette" cx="50%" cy="38%" r="75%">
+        <stop offset="0%" stop-color="#c73a2e" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#5c1010" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="starGlow" cx="50%" cy="50%" r="65%">
+        <stop offset="0%" stop-color="#fff3c4"/>
+        <stop offset="70%" stop-color="#f0c23f"/>
+        <stop offset="100%" stop-color="#c99418"/>
+      </radialGradient>
+      <linearGradient id="flagWave" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c8322a"/>
+        <stop offset="100%" stop-color="#9c1f1f"/>
+      </linearGradient>
+      <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c99418"/>
+        <stop offset="50%" stop-color="#ffe27a"/>
+        <stop offset="100%" stop-color="#c99418"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="1400" height="320" fill="url(#bannerBg)"/>
+    <rect width="1400" height="320" fill="url(#vignette)"/>
+
+    <g fill="#ffe27a" opacity="0.35">
+      <circle cx="90" cy="40" r="2.4"/>
+      <circle cx="220" cy="70" r="1.8"/>
+      <circle cx="1180" cy="35" r="2.2"/>
+      <circle cx="1300" cy="90" r="1.6"/>
+      <circle cx="640" cy="30" r="2"/>
+      <circle cx="980" cy="55" r="1.7"/>
+      <circle cx="1050" cy="20" r="2.3"/>
+      <circle cx="380" cy="45" r="1.5"/>
+    </g>
+
+    <g fill="#6b1414" opacity="0.55">
+      <rect x="520" y="205" width="360" height="70"/>
+      <polygon points="500,205 700,150 900,205"/>
+      <rect x="545" y="215" width="16" height="55"/>
+      <rect x="585" y="215" width="16" height="55"/>
+      <rect x="625" y="215" width="16" height="55"/>
+      <rect x="665" y="215" width="16" height="55"/>
+      <rect x="705" y="215" width="16" height="55"/>
+      <rect x="745" y="215" width="16" height="55"/>
+      <rect x="785" y="215" width="16" height="55"/>
+      <rect x="825" y="215" width="16" height="55"/>
+      <rect x="694" y="150" width="12" height="30" fill="#6b1414"/>
+      <polygon points="700,132 712,150 688,150" fill="#c99418" opacity="0.8"/>
+    </g>
+
+    <path d="M0,0 L340,0 C310,30 330,55 300,85 C270,115 290,140 260,168 L0,168 Z" fill="url(#flagWave)" opacity="0.9"/>
+    <g transform="translate(120,84)">
+      <polygon points="0,-46 10.8,-14.2 44,-14.2 17.3,5.6 27.2,37.4 0,17.6 -27.2,37.4 -17.3,5.6 -44,-14.2 -10.8,-14.2"
+        fill="url(#starGlow)" stroke="#8f5c0c" stroke-width="1.5">
+        <animate attributeName="opacity" values="1;0.85;1" dur="3.2s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+
+    <g transform="translate(150,235)">
+      <circle r="34" fill="none" stroke="url(#goldBar)" stroke-width="3"/>
+      <circle r="27" fill="#7a1717" stroke="#e0ac2b" stroke-width="1.5"/>
+      <path d="M-13,1 L-3,12 L16,-12" stroke="#ffe27a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-40,10 Q-46,-10 -34,-26" stroke="#e0ac2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M40,10 Q46,-10 34,-26" stroke="#e0ac2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(1160,115)">
+      <ellipse cx="0" cy="118" rx="78" ry="12" fill="#3a0d0d" opacity="0.35"/>
+      <rect x="-72" y="12" width="144" height="98" rx="7" fill="#f3ead3" stroke="#3a2a12" stroke-width="3"/>
+      <rect x="-72" y="12" width="144" height="24" rx="7" fill="#e3d3a6" stroke="#3a2a12" stroke-width="3"/>
+      <rect x="-24" y="16" width="48" height="8" rx="4" fill="#3a2a12"/>
+      <rect x="-6" y="-24" width="12" height="60" fill="#c8322a"/>
+      <polygon points="-6,-24 6,-24 15,-42 -15,-42" fill="#f6f0dc" stroke="#3a2a12" stroke-width="2"/>
+      <circle cx="9" cy="-30" r="2" fill="#3a2a12"/>
+      <path d="M-92,20 q10,-38 42,-27" stroke="#f3ead3" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <g fill="#f6ecd2" opacity="0.9">
+      <g transform="translate(940,190)">
+        <circle cx="0" cy="-40" r="15"/>
+        <path d="M-19,10 Q0,-24 19,10 L19,34 L-19,34 Z"/>
+      </g>
+      <g transform="translate(992,200)">
+        <circle cx="0" cy="-33" r="13"/>
+        <path d="M-16,8 Q0,-19 16,8 L16,30 L-16,30 Z"/>
+      </g>
+      <g transform="translate(1040,190)">
+        <circle cx="0" cy="-40" r="15"/>
+        <path d="M-19,10 Q0,-24 19,10 L19,34 L-19,34 Z"/>
+      </g>
+    </g>
+
+    <rect x="6" y="6" width="1388" height="308" fill="none" stroke="url(#goldBar)" stroke-width="2" opacity="0.55"/>
+    <rect x="0" y="0" width="1400" height="5" fill="url(#goldBar)"/>
+    <rect x="0" y="315" width="1400" height="5" fill="url(#goldBar)"/>
+  </svg>
+  <div class="banner-overlay">
+    <h1>PHẦN MỀM KIỂM PHIẾU ĐA NĂNG</h1>
+    <div class="banner-divider"><span></span><i>★</i><span></span></div>
+    <p>Phần mềm Kiểm phiếu Đa năng &middot; Chính xác &middot; Minh bạch &middot; Nhanh chóng</p>
+  </div>
+</section>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-mark">KP</div>
+    <div class="brand-text">
+      <h1>Phần mềm Kiểm phiếu Đa năng · V10.0 Web</h1>
+      <p id="electionTitleDisplay">Chưa thiết lập cuộc bầu cử</p>
+    </div>
+  </div>
+  <div class="header-status" id="headerStatus">
+    <div class="status-pill" id="statusValid">0 hợp lệ</div>
+    <div class="status-pill status-pill--muted" id="statusInvalid">0 không hợp lệ</div>
+    <div class="status-pill status-pill--dim" id="statusTotal">0 phiếu</div>
+    <button class="btn btn-new-election" id="btnNewElection" type="button">+ Cuộc bầu cử mới</button>
+    <div class="account-chip">
+      <a href="cloud.html" style="color:inherit;margin-right:8px">V11.2 · Đồng bộ nhiều máy</a><span id="loggedInUserLabel">—</span>
+      <button class="btn-link" id="btnLogout" type="button">Đăng xuất</button>
+    </div>
+  </div>
+</header>
+
+<div class="auto-save-bar" id="autoSaveStatus" role="status" aria-live="polite"></div>
+<div class="recovery-notice" id="recoveryNotice" role="status" hidden></div>
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="setup">1. Thiết lập</button>
+  <button class="tab-btn" data-tab="ballot">2. Đọc &amp; Nhập phiếu</button>
+  <button class="tab-btn" data-tab="results">3. Kết quả</button>
+  <button class="tab-btn" data-tab="print">4. In phiếu bầu</button>
+  <button class="tab-btn" data-tab="data">5. Lưu / Mở dữ liệu</button>
+  <button class="tab-btn" data-tab="audit">6. Nhật ký &amp; bảo mật</button>
+  <button class="tab-btn" data-tab="reports">7. Báo cáo &amp; trình chiếu</button>
+</nav>
+
+<main>
+
+  <!-- TAB 1: SETUP -->
+  <section class="panel active" id="panel-setup">
+    <div class="panel-grid">
+      <div class="card">
+        <h2>Thông tin cuộc bầu cử</h2>
+        <label class="field"><span>Cơ quan / đơn vị cấp trên (nếu có)</span><input id="reportParent" maxlength="250"></label>
+        <label class="field"><span>Cơ quan / đơn vị tổ chức</span><input id="reportUnit" maxlength="250"></label>
+        <label class="field"><span>Địa điểm</span><input id="reportPlace" maxlength="250"></label>
+        <div class="report-fields"><label class="field"><span>Ngày bầu cử</span><input type="date" id="reportDate"></label><label class="field"><span>Giờ bắt đầu</span><input type="time" id="reportStart"></label><label class="field"><span>Giờ kết thúc</span><input type="time" id="reportEnd"></label></div>
+        <details class="report-details"><summary>Thông tin ban kiểm phiếu &amp; người ký</summary>
+        <label class="field"><span>Trưởng ban kiểm phiếu</span><input id="reportChair" maxlength="250"></label>
+        <label class="field"><span>Thư ký</span><input id="reportSecretary" maxlength="250"></label>
+        <label class="field"><span>Thành viên (mỗi người một dòng)</span><textarea id="reportMembers" rows="3" maxlength="3000"></textarea></label>
+        <p class="hint">Để trống nếu chưa xác nhận; không tự tạo chữ ký. Lưu thông tin trước khi nhập phiếu.</p></details>
+        <label class="field">
+          <span>Tên cuộc bầu cử / kỳ họp</span>
+          <input type="text" id="inputElectionTitle" placeholder="VD: Bầu Ban đại diện cha mẹ học sinh lớp 5A">
+        </label>
+        <label class="field">
+          <span>Số người cần bầu (tối đa trên mỗi phiếu)</span>
+          <input type="number" id="inputNumberToElect" min="1" step="1" placeholder="Nhập số người cần bầu">
+        </label>
+        <label class="field"><span>Quy tắc xác định trúng cử</span><select id="electionMode"><option value="general">Thông thường – số phiếu cao nhất</option><option value="party">Bầu cử trong Đảng – danh sách có số dư, quá bán</option></select></label>
+        <div id="partyFields" hidden>
+          <label class="field"><span>Số đảng viên chính thức tính kết quả (sau khi loại trừ theo quy chế)</span><input type="number" id="eligibleCount" min="1" placeholder="Nhập số thực tế"></label>
+          <label class="field"><span>Số phiếu phát ra</span><input type="number" id="issuedCount" min="0" placeholder="Nhập số thực tế"></label>
+          <label class="field"><span>Số phiếu thu về thực tế</span><input type="number" id="receivedCount" min="0" placeholder="Nhập số thực tế"></label>
+          <p class="hint">Nhập số liệu thực tế do ban kiểm phiếu xác nhận. Ngưỡng trúng cử: quá một nửa số đảng viên tính kết quả.</p>
+        </div>
+        <button class="btn btn-secondary" id="presetParty" type="button">Thiết lập bầu cử trong Đảng</button>
+        <p id="candidateCountHint" class="hint"></p>
+        <button class="btn btn-secondary" id="btnElectAll" type="button">Bầu đủ số lượng ứng viên (thông thường)</button>
+        <p class="hint">Một phiếu chỉ hợp lệ khi số ứng viên được đánh dấu chọn nằm trong khoảng từ 1 đến số này.</p>
+      </div>
+
+      <div class="card">
+        <h2>Danh sách ứng cử viên</h2>
+        <div id="candidateList" class="candidate-list"></div>
+        <button class="btn btn-secondary" id="btnAddCandidate" type="button">+ Thêm ứng cử viên</button>
+        <p class="hint">Có thể dán nhanh danh sách (mỗi tên một dòng) vào ô bên dưới rồi bấm "Nhập danh sách".</p>
+        <textarea id="bulkCandidateInput" rows="4" placeholder="Dán danh sách ứng cử viên, mỗi tên một dòng..."></textarea>
+        <button class="btn btn-secondary" id="btnBulkImport" type="button">Nhập danh sách</button>
+      </div>
+    </div>
+
+    <div class="save-bar">
+      <button class="btn btn-primary" id="btnSaveSetup" type="button">Lưu thiết lập &amp; bắt đầu kiểm phiếu</button>
+      <span class="save-note" id="setupSaveNote"></span>
+    </div>
+  </section>
+
+  <!-- TAB 2: BALLOT ENTRY -->
+  <section class="panel" id="panel-ballot">
+    <div class="ballot-toolbar">
+      <button class="btn btn-primary" id="btnNewBallot" type="button">+ Làm mới phiếu đang nhập</button>
+      <div class="ballot-hint" id="ballotModeHint">Lưu thiết lập để tự động chọn chế độ nhập.</div>
+    </div>
+    <div id="lastSavedBallot" role="status" aria-live="polite" hidden></div>
+    <div id="currentBallotCard" class="current-ballot-card" tabindex="-1"></div>
+
+    <h2 class="section-title">Danh sách phiếu đã nhập</h2>
+    <div class="table-wrap">
+      <table id="ballotTable" class="data-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: RESULTS -->
+  <section class="panel" id="panel-results">
+    <div class="summary-cards" id="summaryCards"></div>
+
+    <h2 class="section-title">Bảng kết quả (sắp xếp từ cao đến thấp)</h2>
+    <p class="hint">STT gốc là số dùng để nhập phiếu; Hạng thay đổi theo số phiếu. Hai cột không nhất thiết giống nhau.</p>
+    <div class="table-wrap">
+      <table id="resultsTable" class="data-table">
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th>STT gốc</th>
+            <th>Ứng cử viên</th>
+            <th>Số phiếu bầu</th>
+            <th>Tỷ lệ / phiếu hợp lệ</th>
+            <th>Tỷ lệ / mẫu số xét kết quả</th>
+            <th>Biểu đồ</th>
+            <th>Kết quả</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Bảng tổng hợp theo số người được bầu trên mỗi phiếu</h2>
+    <div class="table-wrap">
+      <table id="distTable" class="data-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="save-bar no-print"><button class="btn btn-primary" id="btnFinalize" type="button">Khóa kết quả</button><button class="btn btn-secondary" id="btnUnlock" type="button">Mở khóa kết quả</button><span id="lockStatus" role="status"></span></div>
+    <div class="save-bar">
+      <button class="btn btn-primary" id="btnOpenReports" type="button">Báo cáo nâng cao / PDF / Excel</button>
+      <button class="btn btn-secondary" id="btnExportCsv" type="button">Xuất kết quả (CSV)</button>
+      <button class="btn btn-secondary" id="btnExportWord" type="button">Xuất Word cũ (.doc)</button>
+      <button class="btn btn-secondary" id="btnPrintResults" type="button">In biên bản kết quả</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: PRINT BLANK BALLOTS -->
+  <section class="panel" id="panel-print">
+    <div class="card no-print">
+      <h2>In phiếu bầu cử trống</h2>
+      <label class="field field-inline">
+        <span>Số lượng phiếu cần in</span>
+        <input type="number" id="inputPrintCount" min="1" value="20">
+      </label>
+      <button class="btn btn-primary" id="btnGenerateBlank" type="button">Tạo phiếu để in</button>
+      <button class="btn btn-secondary" id="btnPrintBlank" type="button">Xem trước / in phiếu</button>
+      <label class="field"><span>Khổ giấy</span><select id="blankOrientation"><option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option></select></label>
+      <p class="hint">Mẫu in tùy theo chế độ đã thiết lập. Phiếu bầu trong Đảng phải được ban kiểm phiếu kiểm tra và đóng dấu theo quy chế.</p>
+    </div>
+    <div id="blankBallotSheet" class="blank-ballot-sheet"></div>
+  </section>
+
+  <!-- TAB 5: DATA -->
+  <section class="panel" id="panel-data">
+    <div class="panel-grid">
+      <div class="card">
+        <h2>Lưu dữ liệu ra tệp</h2>
+        <p class="hint">Ứng dụng tự lưu thiết lập đã xác nhận, phiếu đã lưu và phiếu đang nhập trong ứng dụng này. Tải JSON định kỳ để có bản sao độc lập (JSON V9 chứa thiết lập, phiếu đã lưu, phiếu nháp, nhật ký và trạng thái khóa; không chứa tài khoản).</p>
+        <p id="autoSaveDetail" class="auto-save-bar" role="status"></p>
+        <button class="btn btn-primary" id="btnDownloadData" type="button">Tải tệp dữ liệu (.json)</button>
+      </div>
+      <div class="card">
+        <h2>Mở dữ liệu đã lưu</h2>
+        <p class="hint">Chọn tệp .json đã tải trước đó để tiếp tục công việc.</p>
+        <input type="file" id="inputLoadData" accept="application/json">
+      </div>
+      <div class="card">
+        <h2>Làm lại từ đầu</h2>
+        <p class="hint">Xoá toàn bộ ứng viên và phiếu đã nhập trong phiên làm việc hiện tại.</p>
+        <button class="btn btn-danger" id="btnResetAll" type="button">Xoá toàn bộ dữ liệu</button>
+      </div>
+      <div class="card">
+        <h2>Đổi mật khẩu của tài khoản hiện tại</h2>
+        <label class="field">
+          <span>Mật khẩu hiện tại</span>
+          <input type="password" id="changeCurrentPassword">
+        </label>
+        <label class="field">
+          <span>Tên tài khoản (không đổi)</span>
+          <input type="text" id="changeUsername" disabled>
+        </label>
+        <label class="field">
+          <span>Mật khẩu mới</span>
+          <input type="password" id="changeNewPassword">
+        </label>
+        <button class="btn btn-secondary" id="btnChangeAccount" type="button">Đổi mật khẩu</button>
+        <p class="hint" id="changeAccountNote"></p>
+      </div>
+    </div>
+  </section>
+
+<section class="panel" id="panel-audit">
+  <div class="card"><h2>Nhật ký kiểm phiếu</h2><p class="hint">Ghi nhận thao tác đã xác nhận, người thao tác, thời gian và dữ liệu trước/sau. Không ghi tên người bỏ phiếu. Nhật ký chỉ dành cho người được phép truy cập.</p>
+  <p id="integrityStatus" role="status"></p><div class="save-bar"><button class="btn btn-secondary" id="btnVerify" type="button">Kiểm tra toàn vẹn</button><button class="btn btn-secondary" id="btnAuditExport" type="button">Xuất nhật ký JSON</button></div>
+  <div class="table-wrap"><table class="data-table" id="auditTable"><thead><tr><th>STT</th><th>Thời gian</th><th>Tài khoản / vai trò</th><th>Thao tác</th><th>Chi tiết trước / sau</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="card" id="adminUsers"><h2>Quản lý tài khoản cục bộ</h2><p class="hint">Quản trị: thiết lập, kiểm phiếu, sửa/xóa, nhập dữ liệu, khóa/mở khóa. Kiểm phiếu: nhập, sửa/xóa phiếu (cần lý do). Giám sát: chỉ xem và xuất dữ liệu.</p><label class="field"><span>Tên tài khoản</span><input id="userNameNew" autocomplete="off"></label><label class="field"><span>Mật khẩu (tối thiểu 8 ký tự)</span><input id="userPasswordNew" type="password" autocomplete="new-password"></label><label class="field"><span>Vai trò</span><select id="userRoleNew"><option value="operator">Người kiểm phiếu</option><option value="observer">Người giám sát</option><option value="admin">Quản trị viên</option></select></label><button class="btn btn-primary" id="btnUserAdd">Tạo / đặt lại tài khoản</button><p id="userNote" role="status"></p><div id="userList"></div></div>
+  <p class="hint">Ứng dụng chạy cục bộ: phân quyền ở mức giao diện, không chống được người có quyền sửa mã hoặc LocalStorage. SHA-256 phát hiện sai lệch thông thường, không phải chữ ký số. Sao lưu độc lập, hạn chế quyền truy cập máy tính.</p>
+</section>
+<section class="panel" id="panel-reports">
+  <div class="card report-control"><h2>Trung tâm báo cáo &amp; in ấn</h2><p class="hint" id="reportStatus"></p>
+    <div class="report-fields"><label class="field"><span>Loại tài liệu</span><select id="reportType"><option value="minutes">Biên bản kiểm phiếu</option><option value="results">Bảng tổng hợp kết quả</option><option value="elected">Danh sách người trúng cử</option><option value="ballot">Phiếu bầu trống</option></select></label><label class="field"><span>Khổ giấy</span><select id="reportOrientation"><option value="portrait">A4 dọc</option><option value="landscape">A4 ngang</option></select></label></div>
+    <div class="save-bar report-actions"><button class="btn btn-primary" id="btnPreviewReport">Xem trước</button><button class="btn btn-secondary" id="btnEditReportMeta">Cập nhật thông tin biên bản</button><button class="btn btn-secondary" id="btnPrintReport">In / Lưu PDF</button><button class="btn btn-secondary" id="btnDocx">Xuất Word (.docx)</button><button class="btn btn-secondary" id="btnXlsx">Xuất Excel (.xlsx)</button><button class="btn btn-secondary" id="btnProject">Trình chiếu kết quả</button></div>
+    <p class="hint">PDF: chọn In / Lưu PDF rồi chọn Save as PDF (Lưu dưới dạng PDF) trong trình in của trình duyệt. Biểu mẫu là bản hỗ trợ nghiệp vụ; ban kiểm phiếu phải kiểm tra, xác nhận và ký theo quy chế. Chỉ trình chiếu sau khi được phép công bố.</p>
+  </div>
+  <div class="card report-chart"><h2>Biểu đồ kết quả</h2><p class="hint">Xếp theo số phiếu; chỉ tính phiếu hợp lệ. Hiển thị tối đa 15 ứng viên mỗi trang.</p><div id="reportChart"></div><div class="save-bar"><button class="btn btn-secondary" id="chartPrev">Trang trước</button><span id="chartPage"></span><button class="btn btn-secondary" id="chartNext">Trang sau</button></div></div>
+</section></main>
+<dialog id="reportMetaDialog" class="preview-dialog meta-dialog"><form id="reportMetaForm"><h2>Cập nhật thông tin biên bản</h2><p class="hint">Chỉ cập nhật thông tin hành chính và người ký; không sửa số phiếu hoặc danh sách ứng viên. Phải thực hiện trước khi khóa kết quả.</p><div id="reportMetaInputs"></div><label class="field"><span>Lý do cập nhật (bắt buộc)</span><textarea id="reportMetaReason" rows="2" required maxlength="500"></textarea></label><div class="save-bar"><button type="submit" class="btn btn-primary">Lưu thông tin</button><button type="button" class="btn btn-secondary" id="btnCancelReportMeta">Hủy</button></div></form></dialog>
+<dialog id="reportPreview" class="preview-dialog"><div class="preview-toolbar"><strong id="previewTitle">Xem trước tài liệu</strong><button class="btn btn-primary" id="previewPrint">In / Lưu PDF</button><button class="btn btn-secondary" id="previewPdf" hidden>Lưu PDF</button><button class="btn btn-secondary" id="previewClose">Đóng</button></div><iframe id="previewFrame" title="Xem trước tài liệu in"></iframe></dialog>
+<dialog id="projection" class="projection-dialog"><div class="project-tools"><button class="btn btn-secondary" id="projectPrev">Trang trước</button><span id="projectPage"></span><button class="btn btn-secondary" id="projectNext">Trang sau</button><button class="btn btn-secondary" id="projectFull">Toàn màn hình</button><button class="btn btn-secondary" id="projectClose">Thoát</button></div><div id="projectContent"></div></dialog>
+
+<footer class="app-footer">
+  <p>Tác giả: Võ Thanh Đậm &middot; Kiểm Phiếu Pro Công cụ phục hồi dữ liệu cũ</p>
+</footer>
+
+</div><!-- /#appRoot -->
+
+<script src="web-storage.js"></script>
+<script src="security.js"></script>
+<script src="script.js"></script>
+<script src="reports.js"></script>
+<dialog id="kpTextDialog" class="preview-dialog meta-dialog"><form id="kpTextForm"><h2>Kiểm Phiếu Pro</h2><label class="field"><span id="kpTextLabel"></span><textarea id="kpTextInput" rows="3"></textarea></label><div class="save-bar"><button class="btn btn-primary" type="submit">Xác nhận</button><button class="btn btn-secondary" id="kpTextCancel" type="button">Hủy</button></div></form></dialog>
+</body>
+</html>
