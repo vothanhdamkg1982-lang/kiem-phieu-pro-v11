@@ -1,4 +1,4 @@
-# KIỂM PHIẾU PRO V11.2.3 BETA – PHẦN MỀM KIỂM PHIẾU ĐA NĂNG
+# KIỂM PHIẾU PRO V11.2.4 BETA – PHẦN MỀM KIỂM PHIẾU ĐA NĂNG
 Tác giả: Võ Thanh Đậm. Một giao diện chung, lưu trên máy này hoặc đồng bộ nhiều máy.
 
 ## Nâng cấp từ V11.2.2 đã cài đặt
