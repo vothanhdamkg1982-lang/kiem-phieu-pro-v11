@@ -1,0 +1,18 @@
+KIỂM PHIẾU PRO V11.3 BETA – PROFESSIONAL WEB EDITION
+Gói nâng cấp giao diện thử nghiệm 01 | Nền V11.2.4 commit 2932453
+Tác giả: Võ Thanh Đậm
+
+CÀI ĐẶT THỬ NGHIỆM
+1. Giữ nguyên phòng NK013 đã khóa. Không chạy SQL, không sửa cloud-config.js.
+2. Trong VS Code tại thư mục dự án, chạy: git switch -c feature/v11.3-professional-web
+3. Giải nén 6 tệp trong ZIP vào thư mục dự án; ghi đè cloud.html, index.html, cloud-reports.js; thêm professional.css, professional.js, assets/pro-logo.svg. Không ghi đè cả thư mục assets; chỉ thêm pro-logo.svg.
+4. Mở cloud.html bằng Live Server ở địa chỉ/cổng quen dùng. Ctrl+F5. Dùng phòng giả lập mới; không thao tác lên phòng NK013.
+5. Kiểm tra giao diện và chức năng trước khi commit. Không push main.
+
+PHẠM VI
+Banner riêng, logo SVG, menu dọc thu gọn, menu điện thoại dạng drawer, tổng quan phòng dùng số liệu thật từ trạng thái phần mềm, điều hướng từng nghiệp vụ, chế độ tập trung. Bảo vệ phím tắt khỏi lưu phiếu ngoài màn hình nhập liệu. Giữ nguyên cloud.js, cloud-core.js, cloud-stations.js, local-store.js, cloud-config.js, SQL. cloud-reports.js chỉ đổi nhãn phiên bản. index.html chỉ đổi tiêu đề.
+Excel nhập/mẫu, thiết kế phiếu nâng cao, bàn phím chuyên dụng, tối ưu độ trễ cảm ứng sâu và kiểm thử tải chưa triển khai. Chức năng Phiếu bầu trống vốn có ở mục Báo cáo vẫn giữ nguyên.
+
+KẾT QUẢ THỬ NGHIỆM TRONG MÔI TRƯỜNG NỘI BỘ
+Chromium headless, HTML/CSS/JS nạp trực tiếp; mô phỏng IndexedDB/localStorage/Web Locks, không kết nối Supabase thật. PASS: đăng nhập chế độ cục bộ, tạo phòng 67 ứng viên; dashboard; điều hướng giữ bản nháp; chặn F2 ngoài màn hình nhập; F2 lưu một phiếu, F2 rỗng không lưu; chế độ tập trung, thu gọn menu; chọn chuột, xác nhận phiếu trắng; sửa phiếu, khóa và ẩn sửa/xóa; tải Word/Excel/JSON; Enter với 5 ứng viên; drawer và chạm giả lập 390 px. Không có lỗi JS trong các kịch bản đã chạy. Kiểm tra tĩnh: tất cả ID gốc còn nguyên, không trùng ID; các tệp logic và SQL nêu trên không đổi.
+CHƯA kiểm thử cloud thật, QR trên thiết bị thật, lưu ngoại tuyến thật, PDF thực tế, hiệu năng cảm ứng vật lý, kiểm thử tải hay kiểm thử 3 thiết bị đồng thời. Không phát hành thương mại hoặc dùng dữ liệu thật.
